@@ -1,4 +1,4 @@
-// Ícones (desenhados à mão, sem biblioteca), checkout com UTM, menu, barra fixa e animação ao rolar.
+// Ícones (desenhados à mão), checkout com UTM, antes e depois do Revelar, barra fixa e animação ao rolar.
 const P = {
   check: '<path d="M5 12.5l4.2 4.2L19 7"/>',
   x: '<path d="M6 6l12 12M18 6L6 18"/>',
@@ -27,6 +27,8 @@ const P = {
   camadas: '<path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/>',
   cadeado: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
   celular: '<rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18h2"/>',
+  play: '<path d="M8 5.5v13l11-6.5z"/>',
+  onda: '<path d="M3 12h2M7 8v8M11 5v14M15 9v6M19 7v10M21 12h0"/>',
   fogo: '<path d="M12 3c1 4 5 5.5 5 10a5 5 0 0 1-10 0c0-2.5 1.5-4 2.5-5 .3 2 1.3 3 2.5 3-1-3 0-6 0-8z"/>',
 };
 document.querySelectorAll('i[data-i]').forEach((el) => {
@@ -34,27 +36,34 @@ document.querySelectorAll('i[data-i]').forEach((el) => {
   el.setAttribute('aria-hidden', 'true');
 });
 
-// checkout: leva a UTM da visita (anúncio, bio…) para a Kiwify
+// checkout: leva a UTM da visita (anúncio, bio…) para a Kiwify. data-plano="x" vai direto; data-time leva à página do time.
 const CHECKOUT = {
   time: 'https://pay.kiwify.com.br/8b31gPf',
-  editor: 'https://pay.kiwify.com.br/HAvKyDU',
+  social: 'https://pay.kiwify.com.br/NVuYhNf',
+  editor: 'https://pay.kiwify.com.br/Lh1R3L3',
+  farol: 'https://pay.kiwify.com.br/0rvFe5O',
+  radar: 'https://pay.kiwify.com.br/YmTi56l',
+  revelar: 'https://pay.kiwify.com.br/kJ5B3G7',
 };
 const utm = new URLSearchParams(location.search);
 const qs = [...utm].filter(([k]) => /^(utm_|src|sck)/.test(k)).map(([k, v]) => `${encodeURIComponent(k)}=${encodeURIComponent(v)}`).join('&');
+const comQs = (url) => url + (qs ? (url.includes('?') ? '&' : '?') + qs : '');
 document.querySelectorAll('[data-plano]').forEach((a) => {
   const url = CHECKOUT[a.dataset.plano]; if (!url) return;
-  a.href = url + (qs ? (url.includes('?') ? '&' : '?') + qs : '');
-  a.target = '_blank'; a.rel = 'noopener';
+  a.href = comQs(url); a.target = '_blank'; a.rel = 'noopener';
+});
+document.querySelectorAll('[data-time]').forEach((a) => { a.href = comQs('index.html') + (a.dataset.time || ''); });
+
+// antes e depois (Revelar)
+document.querySelectorAll('.ba input').forEach((r) => {
+  const ba = r.closest('.ba'); const f = () => ba.style.setProperty('--x', r.value + '%');
+  r.addEventListener('input', f); f();
 });
 
-// menu: marca a página atual
-const aqui = location.pathname.split('/').pop() || 'index.html';
-document.querySelectorAll('.menu a').forEach((a) => { if (a.getAttribute('href') === aqui) a.classList.add('on'); });
-
 // barra fixa no celular depois do topo
-const sticky = document.querySelector('.sticky-cta'), hero = document.querySelector('.hero');
-if (sticky && hero) addEventListener('scroll', () => sticky.classList.toggle('show', scrollY > hero.offsetHeight * 0.8), { passive: true });
+const sticky = document.querySelector('.sticky'), hero = document.querySelector('.hero');
+if (sticky && hero) addEventListener('scroll', () => sticky.classList.toggle('show', scrollY > hero.offsetHeight * 0.7), { passive: true });
 
 // aparece ao rolar
-const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.12 });
+const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
 document.querySelectorAll('.rv').forEach((el) => io.observe(el));
