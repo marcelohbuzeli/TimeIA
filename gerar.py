@@ -3,16 +3,17 @@ import os
 OUT = os.path.expanduser('~/TimeIA')
 V = '3'
 
-def U(i, w=1600):
-    return f'https://images.unsplash.com/photo-{i}?auto=format&fit=crop&w={w}&q=75'
+# Endereço do site (troque aqui quando o domínio próprio estiver ligado).
+BASE = 'https://marcelohbuzeli.github.io/TimeIA/'
+PAGINA = dict(time='', social='social-media.html', farol='farol.html', radar='radar.html', revelar='revelar.html')
+GRANDES = ('farol', 'social', 'radar', 'revelar', 'editor')
 
-FOTO = dict(
-    farol='1610029795220-e5afca4dc7ba', farol2='1761901364448-98d25941332e',
-    social='1726066012749-f81bf4422d4e', social2='1758272421578-840698d05a00',
-    radar='1672841852639-9e758334c690', radar2='1501281668745-f7f57925c3b4',
-    revelar='1488240339625-c4014e114224', revelar_ba='1758272421578-840698d05a00', revelar2='1499343245400-cddc78a01317',
-    editor='1693681866115-29dd5d52c910', editor_tela='1758272421578-840698d05a00',
-)
+def U(k, w=1600):
+    # Fotos tratadas e hospedadas no próprio site (geradas por fotos.py).
+    t = 's' if w <= 400 else ('l' if w > 1300 and k in GRANDES else 'm')
+    return f'img/{k}-{t}.webp'
+
+FOTO = {k: k for k in ('farol','farol2','social','social2','radar','radar2','revelar','revelar2','revelar_ba','editor','editor_tela')}
 
 LOGO = dict(
     time='<svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="3" width="11" height="11" rx="3.5" style="fill:var(--c-social)"/><rect x="18" y="3" width="11" height="11" rx="5.5" style="fill:var(--c-editor)"/><rect x="3" y="18" width="11" height="11" rx="5.5" style="fill:var(--c-farol)"/><rect x="18" y="18" width="11" height="11" rx="3.5" style="fill:var(--c-radar)"/><circle cx="16" cy="16" r="4.2" style="fill:var(--c-revelar);stroke:var(--bg)" stroke-width="2.4"/></svg>',
@@ -112,10 +113,13 @@ def head(cls, titulo, desc, img):
 <meta name="description" content="{desc}">
 <meta property="og:title" content="{titulo}">
 <meta property="og:description" content="{desc}">
-<meta property="og:image" content="{U(img, 1200)}">
+<meta property="og:image" content="{BASE}img/{img}-og.jpg">
+<meta property="og:url" content="{BASE}{PAGINA[cls]}">
+<link rel="canonical" href="{BASE}{PAGINA[cls]}">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preconnect" href="https://images.unsplash.com">
 <link href="https://fonts.googleapis.com/css2?{FONTES[cls]}&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="estilo.css?v={V}">
 </head>
