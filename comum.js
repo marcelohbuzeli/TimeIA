@@ -52,7 +52,7 @@ document.querySelectorAll('[data-plano]').forEach((a) => {
   const url = CHECKOUT[a.dataset.plano]; if (!url) return;
   a.href = comQs(url); a.target = '_blank'; a.rel = 'noopener';
 });
-document.querySelectorAll('[data-time]').forEach((a) => { a.href = comQs('index.html') + (a.dataset.time || ''); });
+document.querySelectorAll('[data-time]').forEach((a) => { a.href = comQs('timeia') + (a.dataset.time || ''); });
 
 // antes e depois (Revelar)
 document.querySelectorAll('.ba input').forEach((r) => {

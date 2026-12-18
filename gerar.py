@@ -1,11 +1,11 @@
 # Gera as páginas do Time de Marketing IA em ~/TimeIA (index + 4 páginas individuais).
 import os
 OUT = os.path.expanduser('~/TimeIA')
-V = '3'
+V = '4'
 
 # Endereço do site (troque aqui quando o domínio próprio estiver ligado).
 BASE = 'https://marcelohbuzeli.github.io/TimeIA/'
-PAGINA = dict(time='', social='social-media.html', farol='farol.html', radar='radar.html', revelar='revelar.html')
+PAGINA = dict(time='timeia', social='social-media', farol='farol', radar='radar', revelar='revelar')
 GRANDES = ('farol', 'social', 'radar', 'revelar', 'editor')
 
 def U(k, w=1600):
@@ -100,6 +100,8 @@ MEMBROS = [
 ]
 SOMA = sum(x['preco'] for x in MEMBROS)   # 3.785
 TIME = 2497
+# Parcela de 12x no cartão, com os juros da Kiwify (conferido nos checkouts em 18/12/2026).
+PARC = dict(time='258,25', social='154,82', editor='103,11', farol='72,09', radar='51,40', revelar='10,03')
 def brl(v): return f'{v:,.0f}'.replace(',', '.')
 
 def head(cls, titulo, desc, img):
@@ -147,7 +149,6 @@ def chk(itens):
 # ---------- página individual ----------
 def pagina(d):
     cls = d['cls']; nome = d['nome']; me = next(x for x in MEMBROS if x['id'] == cls)
-    mensal = round(me['preco'] / 12)
     h = head(cls, d['titulo'], d['desc'], FOTO[cls])
     h += nav(cls, nome, f'Quero o {d["curto"]}', '#planos')
     strip = ''.join(f'<div><b>{a}</b><small>{b}</small></div>' for a, b in d['strip'])
@@ -192,14 +193,14 @@ def pagina(d):
     <div class="membros">{mbs}</div>
     <div class="conta">
       <div class="x"><small>Os cinco comprados separados</small><b><s>R$ {brl(SOMA)}</s></b><small style="margin:6px 0 0">por ano</small></div>
-      <div class="x"><small>Time de Marketing IA completo</small><b>R$ {brl(TIME)}<span class="eco">economia de R$ {brl(SOMA - TIME)}</span></b><small style="margin:6px 0 0">por ano, em até 12x · equivale a R$ {round(TIME/12)} por mês</small></div>
-      <div class="ctas"><a class="b lg" data-time="" href="index.html">Quero o time completo {ic("seta")}</a></div>
+      <div class="x"><small>Time de Marketing IA completo</small><b>R$ {brl(TIME)}<span class="eco">economia de R$ {brl(SOMA - TIME)}</span></b><small style="margin:6px 0 0">por ano à vista, ou 12x de R$ {PARC['time']}</small></div>
+      <div class="ctas"><a class="b lg" data-time="" href="timeia">Quero o time completo {ic("seta")}</a></div>
     </div>
   </div>
   <div class="plano rv">
     <div class="nome">{LOGO[cls]}{nome}</div>
     <div class="preco"><sup>R$</sup>{brl(me["preco"])}<small> /ano</small></div>
-    <div class="obs">em até 12x no cartão · equivale a R$ {mensal} por mês</div>
+    <div class="obs">à vista, ou 12x de R$ {PARC[cls]} no cartão</div>
     {chk(d["inclui"])}
     <a class="b ac lg full" data-plano="{cls}" href="#">Quero só o {d["curto"]} {ic("seta")}</a>
     <div class="seguro"><span>{ic("escudo")}7 dias de garantia</span><span>{ic("cadeado")}Pagamento seguro pela Kiwify</span></div>
@@ -239,7 +240,7 @@ pagina(dict(cls='social', arquivo='social-media.html', nome='Social Media IA', c
     eb='Social media para quem não tem tempo', h1=('Seu Instagram em dia.', 'Sem travar no que postar.'),
     lead='Todo mês você recebe 12 conteúdos prontos para a sua marca: planejamento, roteiro, legenda e arte na sua identidade visual. Você só aprova.',
     alt='Mãos segurando um celular com o feed do Instagram aberto', over_r=mock_social(), over_l=None,
-    strip=[('12', 'conteúdos prontos por mês'), ('3', 'formatos: post, carrossel e roteiro de Reels'), ('1', 'briefing para conhecer a sua marca'), ('R$ 125', 'por mês no plano anual')],
+    strip=[('12', 'conteúdos prontos por mês'), ('3', 'formatos: post, carrossel e roteiro de Reels'), ('1', 'briefing para conhecer a sua marca'), ('12x', 'de R$ 154,82 no cartão')],
     dor_h=('Postar não é o problema.', 'Saber o que postar é.'), dor_lead='Instagram parado passa a impressão de empresa parada. E conteúdo feito na correria não traz cliente.',
     dores=[('Falta de tempo', 'Você cuida do negócio. Sobra pouco tempo para pensar em tema, escrever e fazer arte.'),
            ('Conteúdo sem estratégia', 'Post bonito que não fala com quem compra não vira mensagem no direct.'),
@@ -331,7 +332,7 @@ pagina(dict(cls='radar', arquivo='radar.html', nome='Radar', curto='Radar',
     eb='Radar de tendências', h1=('O áudio certo.', 'Antes de todo mundo usar.'),
     lead='Toda semana o Radar mostra os áudios que mais estão crescendo no Reels e no TikTok e as trends do momento, e separa os que combinam com a sua marca, com a ideia de vídeo pronta.',
     alt='Pessoa gravando um show com o celular no meio da plateia', over_r=mock_radar(), over_l=sweep,
-    strip=[('52', 'radares por ano, um por semana'), ('2', 'redes monitoradas: Reels e TikTok'), ('1', 'ideia de vídeo pronta para cada trend'), ('R$ 41', 'por mês no plano anual')],
+    strip=[('52', 'radares por ano, um por semana'), ('2', 'redes monitoradas: Reels e TikTok'), ('1', 'ideia de vídeo pronta para cada trend'), ('12x', 'de R$ 51,40 no cartão')],
     dor_h=('Trend tem prazo.', 'E ele é curto.'), dor_lead='Quando o áudio chega no seu feed, metade do mercado já usou. O alcance fica com quem chega primeiro.',
     dores=[('Você descobre tarde', 'O áudio já saturou quando aparece para você, e o vídeo nasce sem alcance.'),
            ('Áudio que não combina', 'Usar a trend do momento só porque está em alta deixa a marca sem cara.'),
@@ -373,7 +374,7 @@ pagina(dict(cls='revelar', arquivo='revelar.html', nome='Revelar', curto='Revela
     eb='Editor de fotos', h1=('Fotos com cara de estúdio.', 'Editadas no navegador.'),
     lead='O Revelar é um editor de fotos profissional que abre no navegador, no computador ou no celular. Ajuste luz e cor como no Lightroom, aplique presets e deixe todas as fotos da marca com o mesmo padrão.',
     alt='Câmera fotográfica antiga sobre fundo escuro, iluminada em tons quentes', over_r=mock_revelar(), over_l=None,
-    strip=[('13', 'presets prontos, além dos seus'), ('2×', 'Super Resolução na exportação'), ('0', 'fotos enviadas para servidor: tudo fica no seu aparelho'), ('R$ 8', 'por mês no plano anual')],
+    strip=[('13', 'presets prontos, além dos seus'), ('2×', 'Super Resolução na exportação'), ('0', 'fotos enviadas para servidor: tudo fica no seu aparelho'), ('12x', 'de R$ 10,03 no cartão')],
     dor_h=('Foto boa vende.', 'Foto sem tratamento, não.'), dor_lead='Produto, ambiente e equipe: a foto é a primeira coisa que o cliente vê. E ela diz muito sobre o seu cuidado.',
     dores=[('Cada foto de um jeito', 'Luz diferente, cor diferente. O perfil fica sem padrão e parece amador.'),
            ('Programas caros', 'Assinatura de editor profissional custa caro e pede computador potente.'),
@@ -443,7 +444,7 @@ def index():
   <p class="lead">Cinco especialistas com IA cuidando do seu Instagram, dos seus vídeos, dos seus anúncios, das tendências e das suas fotos. O ano inteiro, pelo que um profissional cobra em menos de dois meses.</p>
   <div class="ctas"><a class="b lg" href="#oferta">Quero o meu time {ic("seta")}</a><a class="b gh lg" href="#time">Conhecer o time</a></div>
   <div class="quadro">{quadro}</div>
-  <div class="strip"><div><b>5</b><small>especialistas trabalhando juntos</small></div><div><b>12</b><small>conteúdos prontos por mês</small></div><div><b>40</b><small>edições de vídeo com IA por mês</small></div><div><b>R$ 208</b><small>por mês no plano anual</small></div></div>
+  <div class="strip"><div><b>5</b><small>especialistas trabalhando juntos</small></div><div><b>12</b><small>conteúdos prontos por mês</small></div><div><b>40</b><small>edições de vídeo com IA por mês</small></div><div><b>12x</b><small>de R$ 258,25 no cartão</small></div></div>
 </div></section>
 
 <section id="time" style="padding-bottom:40px"><div class="wrap">
@@ -484,7 +485,7 @@ def index():
     <tbody>{linhas_t}<tr class="sep"><td colspan="3">Além do preço</td></tr>{linhas_e}</tbody>
     <tfoot><tr><td class="f"><b>Total</b></td>
       <td><div class="tot"><small>Por mês</small><b><s>R$ {brl(TOTAL_MES)}</s></b><em>R$ {brl(TOTAL_MES*12)} por ano</em></div></td>
-      <td class="nos"><div class="tot"><small>Por mês</small><b>R$ {round(TIME/12)}</b><em>R$ {brl(TIME)} por ano, em até 12x</em></div></td></tr></tfoot>
+      <td class="nos"><div class="tot"><small>Por mês</small><b>R$ {PARC["time"]}</b><em>em 12x no cartão, ou R$ {brl(TIME)} à vista por ano</em></div></td></tr></tfoot>
   </table></div>
   <p style="color:var(--dim);font-size:13px;margin:16px 4px 0">Valores de referência para profissionais autônomos no Brasil. Podem variar por região e experiência.</p>
 </div></section>
@@ -492,14 +493,14 @@ def index():
     inc = ''.join(f'<li style="--m:var({x["m"]})">{LOGO[x["id"]]}<div><b>{x["nome"]}</b><small>{x["papel"]}</small></div><s>R$ {brl(x["preco"])}/ano</s></li>' for x in MEMBROS)
     inc += f'<li style="--m:var(--fg)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg><div><b>Briefing com a nossa equipe</b><small>pelo WhatsApp, logo após a compra</small></div><s></s></li>'
     h += f'''<section id="oferta" style="padding-top:0"><div class="wrap">
-  <div class="c" style="margin-bottom:56px"><span class="eb">O seu time</span><h2 class="t2 rv">Tudo isso por<span>R$ 208 por mês.</span></h2></div>
+  <div class="c" style="margin-bottom:56px"><span class="eb">O seu time</span><h2 class="t2 rv">Tudo isso por<span>12x de R$ 258,25.</span></h2></div>
   <div class="oferta">
     <div class="inc rv"><span class="eb" style="margin:0">O que está incluído</span><ul class="inc-l">{inc}</ul></div>
     <div class="plano rv"><span class="faixa5"></span>
       <div class="nome">{LOGO["time"]}Time de Marketing IA</div>
       <div class="obs" style="margin-top:22px">Os cinco separados: <s>R$ {brl(SOMA)}/ano</s></div>
       <div class="preco" style="margin-top:8px"><sup>R$</sup>{brl(TIME)}<small> /ano</small></div>
-      <div class="obs">em até 12x no cartão · equivale a R$ {round(TIME/12)} por mês</div>
+      <div class="obs">à vista, ou 12x de R$ {PARC["time"]} no cartão</div>
       {chk([("Os 5 especialistas", ""), ("40 edições com IA por mês", "no Meu Editor"), ("12 conteúdos por mês", "do Social Media"), ("Acesso por 12 meses", "")])}
       <a class="b lg full" data-plano="time" href="#">Quero o meu time {ic("seta")}</a>
       <div class="seguro"><span>{ic("escudo")}7 dias de garantia</span><span>{ic("cadeado")}Pagamento seguro pela Kiwify</span></div>
@@ -519,7 +520,9 @@ def index():
 </main>
 '''
     h += footer('time', 'Time de Marketing IA', 'Quero o meu time', '#oferta', '© 2026 Time de Marketing IA · Plassô')
-    open(os.path.join(OUT, 'index.html'), 'w').write(h)
+    open(os.path.join(OUT, 'timeia.html'), 'w').write(h)
+    # a raiz leva para a página do time
+    open(os.path.join(OUT, 'index.html'), 'w').write(f'<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Time de Marketing IA</title><link rel="canonical" href="{BASE}timeia"><meta http-equiv="refresh" content="0; url=timeia"><script>location.replace("timeia"+location.search+location.hash)</script></head><body><a href="timeia">Time de Marketing IA</a></body></html>')
 
 P_CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4.2L19 7"/></svg>'
 P_X = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>'
