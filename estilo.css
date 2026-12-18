@@ -374,3 +374,18 @@ body.revelar .hero-art .over.r{width:min(370px,36%)}
   .mb{padding:16px}.mb svg{margin-bottom:16px;width:28px;height:28px}
   .mb .voce{top:12px;right:12px}
 }
+/* celular: nada passa da largura da tela e a tabela mostra o total do time sem arrastar */
+.membro .mg>*{min-width:0}
+@media (max-width:980px){.membro .mg{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:640px){
+  .tabela{overflow:hidden}.tabela table{min-width:0;table-layout:fixed;font-size:13px}
+  .tabela th,.tabela td{padding:14px 10px}.tabela tr.sep td{padding:12px 10px}
+  .tabela .nos{width:37%}.tabela .pr{width:31%}
+  .tabela thead th{font-size:9.5px;letter-spacing:.05em}
+  .tabela td.pr{white-space:normal}
+  .tabela td.f small,.tabela .ok small,.tabela td.pr small,.tabela tfoot .tot small,.tabela tfoot .tot em{font-size:11px}
+  .tabela .ok,.tabela .no{gap:8px;line-height:1.35}
+  .tabela .ok i,.tabela .no i{width:20px;height:20px}.tabela .ok i svg,.tabela .no i svg{width:11px;height:11px}
+  .tabela tfoot .tot b{font-size:18px}.tabela tfoot .nos .tot b{font-size:20px;white-space:nowrap}
+  .tabela .no{font-size:12px;gap:6px}.tabela .no i{width:18px;height:18px}
+}
