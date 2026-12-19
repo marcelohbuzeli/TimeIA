@@ -1,7 +1,7 @@
 # Gera as páginas do Time de Marketing IA em ~/TimeIA (index + 4 páginas individuais).
 import os
 OUT = os.path.expanduser('~/TimeIA')
-V = '5'
+V = '6'
 
 # Endereço do site (troque aqui quando o domínio próprio estiver ligado).
 BASE = 'https://marcelohbuzeli.com.br/'
@@ -104,6 +104,12 @@ TIME = 2497
 PARC = dict(time='258,25', social='154,82', editor='103,11', farol='72,09', radar='51,40', revelar='10,03')
 def brl(v): return f'{v:,.0f}'.replace(',', '.')
 
+def icones(cls):
+    # caminho absoluto: a página de erro (404) pode abrir em qualquer endereço. Arquivos gerados por icones.py
+    return (f'<link rel="icon" href="/ico/{cls}-48.png?v={V}" sizes="48x48" type="image/png">\n'
+            f'<link rel="icon" href="/ico/{cls}.svg?v={V}" sizes="any" type="image/svg+xml">\n'
+            f'<link rel="apple-touch-icon" href="/ico/{cls}-180.png?v={V}">')
+
 def head(cls, titulo, desc, img):
     return f'''<!doctype html>
 <html lang="pt-BR">
@@ -120,6 +126,7 @@ def head(cls, titulo, desc, img):
 <link rel="canonical" href="{BASE}{PAGINA[cls]}">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
+{icones(cls)}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?{FONTES[cls]}&display=swap" rel="stylesheet">
@@ -521,8 +528,10 @@ def index():
 '''
     h += footer('time', 'Time de Marketing IA', 'Quero o meu time', '#oferta', '© 2026 Time de Marketing IA · Plassô')
     open(os.path.join(OUT, 'timeia.html'), 'w').write(h)
+    # endereço digitado errado: mostra um caminho de volta em vez do erro do GitHub
+    open(os.path.join(OUT, '404.html'), 'w').write(f'''<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Página não encontrada · Time de Marketing IA</title>{icones("time")}<link rel="stylesheet" href="/estilo.css?v={V}"></head><body class="time"><main style="min-height:100vh;display:grid;place-content:center;justify-items:center;gap:20px;text-align:center;padding:24px"><h1 style="font-size:32px;line-height:1.15">Página não encontrada</h1><p style="color:var(--mut)">Confira o endereço ou volte para o início.</p><a class="b" href="/timeia">Conhecer o Time de Marketing IA</a></main></body></html>''')
     # a raiz leva para a página do time
-    open(os.path.join(OUT, 'index.html'), 'w').write(f'<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Time de Marketing IA</title><link rel="canonical" href="{BASE}timeia"><meta http-equiv="refresh" content="0; url=timeia"><script>location.replace("timeia"+location.search+location.hash)</script></head><body><a href="timeia">Time de Marketing IA</a></body></html>')
+    open(os.path.join(OUT, 'index.html'), 'w').write(f'<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Time de Marketing IA</title>{icones("time")}<link rel="canonical" href="{BASE}timeia"><meta http-equiv="refresh" content="0; url=timeia"><script>location.replace("timeia"+location.search+location.hash)</script></head><body><a href="timeia">Time de Marketing IA</a></body></html>')
 
 P_CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4.2L19 7"/></svg>'
 P_X = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>'
