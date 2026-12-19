@@ -52,7 +52,7 @@ document.querySelectorAll('[data-plano]').forEach((a) => {
   const url = CHECKOUT[a.dataset.plano]; if (!url) return;
   a.href = comQs(url); a.target = '_blank'; a.rel = 'noopener';
 });
-document.querySelectorAll('[data-time]').forEach((a) => { a.href = comQs('timeia') + (a.dataset.time || ''); });
+document.querySelectorAll('a[data-time]').forEach((a) => { a.href = comQs('timeia') + (a.dataset.time || ''); });
 
 // antes e depois (Revelar)
 document.querySelectorAll('.ba input').forEach((r) => {
@@ -67,3 +67,26 @@ if (sticky && hero) addEventListener('scroll', () => sticky.classList.toggle('sh
 // aparece ao rolar
 const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
 document.querySelectorAll('.rv').forEach((el) => io.observe(el));
+
+// compra separada (página do time): soma o que foi marcado. Na Kiwify cada produto tem o seu próprio pagamento.
+const resumo = document.querySelector('#resumo');
+if (resumo) {
+  const ops = [...document.querySelectorAll('.op input')], TIME = +resumo.dataset.time;
+  const brl = (v) => 'R$ ' + v.toLocaleString('pt-BR');
+  const pagar = (o, cls, txt) => `<a class="b ${cls}" href="${comQs(CHECKOUT[o.value])}" target="_blank" rel="noopener">${txt}</a>`;
+  const desenhar = () => {
+    const s = ops.filter((o) => o.checked), total = s.reduce((t, o) => t + +o.dataset.preco, 0);
+    if (!s.length) { resumo.innerHTML = '<h3>Sua escolha</h3><p>Marque um especialista na lista para ver o valor e ir para o pagamento.</p>'; return; }
+    const um = s.length === 1, falta = TIME - total;
+    const dica = falta <= 0 ? `O time completo, com os cinco, custa ${brl(TIME)}: <b>${brl(-falta)} a menos</b> do que a sua escolha.`
+      : falta <= 800 ? `Por mais ${brl(falta)} no ano, você leva os cinco especialistas.` : '';
+    resumo.innerHTML = `<h3>${um ? s[0].dataset.nome : s.length + ' especialistas'}</h3><div class="tt">${brl(total)}<small> /ano</small></div>
+      <p>${um ? `à vista, ou 12x de R$ ${s[0].dataset.parc} no cartão` : 'Cada um tem o seu pagamento, à vista ou em até 12x. Finalize um de cada vez, com o mesmo e-mail:'}</p>
+      <div class="pg">${um ? pagar(s[0], 'lg', 'Comprar ' + s[0].dataset.nome) : s.map((o, i) => pagar(o, 'gh', `${i + 1}. Pagar ${o.dataset.nome} · ${brl(+o.dataset.preco)}`)).join('')}</div>
+      ${dica ? `<div class="dica">${dica}<br><a href="${comQs(CHECKOUT.time)}" target="_blank" rel="noopener">Levar o time completo</a></div>` : ''}`;
+  };
+  ops.forEach((o) => o.addEventListener('change', desenhar)); desenhar();
+}
+// enquanto a pessoa escolhe separado, a barra fixa do time não cobre a lista
+const avulso = document.querySelector('#avulso');
+if (avulso && sticky) new IntersectionObserver(([e]) => { sticky.hidden = e.isIntersecting; sticky.style.display = e.isIntersecting ? 'none' : ''; }, { rootMargin: '-15% 0px -25% 0px' }).observe(avulso);

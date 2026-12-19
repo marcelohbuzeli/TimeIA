@@ -1,7 +1,7 @@
 # Gera as páginas do Time de Marketing IA em ~/TimeIA (index + 4 páginas individuais).
 import os
 OUT = os.path.expanduser('~/TimeIA')
-V = '6'
+V = '7'
 
 # Endereço do site (troque aqui quando o domínio próprio estiver ligado).
 BASE = 'https://marcelohbuzeli.com.br/'
@@ -500,6 +500,9 @@ def index():
   <p style="color:var(--dim);font-size:13px;margin:16px 4px 0">Valores de referência para profissionais autônomos no Brasil. Podem variar por região e experiência.</p>
 </div></section>
 '''
+    RES = dict(social='12 conteúdos por mês, com roteiro, legenda e arte', editor='25 edições de vídeo com IA por mês', farol='Um estudo de anúncios do seu nicho por mês',
+               radar='Áudios e trends em alta, toda semana', revelar='Editor de fotos completo no navegador')
+    opcoes = ''.join(f'<label class="op" style="--m:var({x["m"]})"><input type="checkbox" value="{x["id"]}" data-nome="{x["nome"]}" data-preco="{x["preco"]}" data-parc="{PARC[x["id"]]}"><span class="cx">{P_CHECK}</span>{LOGO[x["id"]]}<span class="op-t"><b>{x["nome"]}</b><small>{RES[x["id"]]}</small></span><span class="op-p"><b>R$ {brl(x["preco"])}<em>/ano</em></b><small>12x de R$ {PARC[x["id"]]}</small></span></label>' for x in MEMBROS)
     inc = ''.join(f'<li style="--m:var({x["m"]})">{LOGO[x["id"]]}<div><b>{x["nome"]}</b><small>{x["papel"]}</small></div><s>R$ {brl(x["preco"])}/ano</s></li>' for x in MEMBROS)
     inc += f'<li style="--m:var(--fg)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg><div><b>Briefing com a nossa equipe</b><small>pelo WhatsApp, logo após a compra</small></div><s></s></li>'
     h += f'''<section id="oferta" style="padding-top:0"><div class="wrap">
@@ -513,8 +516,18 @@ def index():
       <div class="obs">à vista, ou 12x de R$ {PARC["time"]} no cartão</div>
       {chk([("Os 5 especialistas", ""), ("40 edições com IA por mês", "no Meu Editor"), ("12 conteúdos por mês", "do Social Media"), ("Acesso por 12 meses", "")])}
       <a class="b lg full" data-plano="time" href="#">Quero o meu time {ic("seta")}</a>
+      <a class="alt" href="#avulso">Não preciso do time inteiro. Quero escolher</a>
       <div class="seguro"><span>{ic("escudo")}7 dias de garantia</span><span>{ic("cadeado")}Pagamento seguro pela Kiwify</span></div>
     </div>
+  </div>
+</div></section>
+
+<section id="avulso" style="padding-top:0"><div class="wrap">
+  <div class="sh"><div><span class="eb">Compra separada</span><h2 class="t2 rv">Prefere só um?<span>Escolha o que você precisa.</span></h2></div>
+  <p class="lead rv">Marque um ou mais especialistas. Cada um é um plano anual próprio, com 7 dias de garantia.</p></div>
+  <div class="esc">
+    <div class="esc-l">{opcoes}</div>
+    <div class="esc-r" id="resumo" data-time="{TIME}" data-parc-time="{PARC["time"]}" aria-live="polite"></div>
   </div>
 </div></section>
 
@@ -522,7 +535,7 @@ def index():
   <div class="c" style="margin-bottom:24px"><span class="eb">Dúvidas</span><h2 class="t2 rv">Perguntas<span>frequentes</span></h2></div>
   {faq([("Como eu recebo cada especialista?", "Meu Editor e Revelar são aplicativos que você usa no navegador, no computador ou no celular. Social Media, Farol e Radar são entregues pela nossa equipe: os conteúdos todo mês, o estudo de anúncios todo mês e o radar toda semana."),
         ("Como eu começo?", "Depois da compra, você recebe o acesso aos aplicativos e nossa equipe chama você no WhatsApp para fazer o briefing da sua marca."),
-        ("Posso comprar só um especialista?", f"Pode. Mas os cinco separados custam R$ {brl(SOMA)} por ano, e o time completo sai R$ {brl(SOMA - TIME)} mais barato."),
+        ("Posso comprar só um especialista?", f"Pode. Na parte <a href=\"#avulso\" style=\"text-decoration:underline\">Compra separada</a>, você marca o que quer e paga cada um no seu próprio checkout. Os cinco separados custam R$ {brl(SOMA)} por ano; o time completo sai R$ {brl(SOMA - TIME)} mais barato."),
         ("Preciso entender de marketing?", "Não. O time faz a parte técnica. Você aprova os conteúdos, grava os vídeos com os roteiros prontos e decide o que publicar."),
         ("Como funciona o pagamento?", "O plano é anual, em até 12x no cartão pela Kiwify. Ele renova automaticamente depois de 12 meses e você pode cancelar quando quiser antes da renovação."),
         GAR])}
