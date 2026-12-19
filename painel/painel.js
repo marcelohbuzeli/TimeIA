@@ -3,7 +3,7 @@ import { iniciar, sair, sbReq, sessao } from './login.js?v=1';
 import { SECOES } from './perguntas.js?v=1';
 import { LOGO } from './logos.js?v=1';
 import { FONTES_CSS, coresDe, laminas, desenhar as desenharArte, imagem } from './arte.js?v=1';
-const EDITOR = 'https://marcelohbuzeli.github.io/Editor/', REVELAR = 'https://marcelohbuzeli.github.io/Revelar/';
+const EDITOR = 'editor/', REVELAR = 'revelar/';   // cópias feitas por apps.sh; mesmo domínio = um login só
 const CREDITOS = 'https://pay.kiwify.com.br/mJuCppG';
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const e = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -59,7 +59,7 @@ const TELAS = {
     const fase = (t) => { const x = S.estudos.find((y) => y.tipo === t); return x ? (x.status === 'pronto' ? 'Novo resultado pronto' : FASE[x.status]) : S.br?.enviado_em ? 'Chega em breve' : 'Esperando o briefing'; };
     m.innerHTML = cab(S.nome ? `Olá, ${e(S.nome.split(' ')[0])}` : 'Olá', 'Escolha com quem do time você quer falar.') + `<div class="pilha">${briefa() ? faltaBr() : ''}<div class="grade">${T.map(([p, n, s, d]) => { const i = `${LOGO[p]}<h3>${n}</h3><span class="mut peq">${s()}</span>`;
       return d.startsWith('http') ? `<a class="card tile" style="--m:var(--c-${p})" href="${d}" target="_blank" rel="noopener">${i}</a>` : `<button class="card tile" style="--m:var(--c-${p})" data-ir="${d}">${i}</button>`; }).join('')}</div>
-      ${tem('editor') || tem('revelar') ? '<p class="mut peq">Os aplicativos abrem em outra aba. Entre com o mesmo e-mail e a mesma senha.</p>' : ''}</div>`;
+      ${tem('editor') || tem('revelar') ? '<p class="mut peq">Os aplicativos abrem em outra aba, já na sua conta.</p>' : ''}</div>`;
     ligarIr(m);
   },
   briefing(m) {

@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Meu Editor">
+<meta name="theme-color" content="#0a0a0b">
+<meta name="description" content="Editor de vídeo vertical para Reels e anúncios, com edição automática por IA.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&family=Anton&family=Instrument+Serif:ital@0;1&family=Pinyon+Script&family=Imperial+Script&family=Tinos:ital,wght@0,400;0,700;1,400&family=Playfair+Display:ital,wght@0,400;1,400&family=Playfair+Display+SC&family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;1,6..96,500&family=Libre+Baskerville:ital@1&family=Italiana&family=Didact+Gothic&family=Josefin+Sans:wght@600;700&family=Source+Sans+3:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=64">
+<title>Meu Editor</title>
+</head>
+<body>
+<div id="app">
+  <header id="top">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.12 15.88M14.47 14.48 20 20M8.12 8.12 12 12"/></svg></span>
+      <span class="brand-txt"><span class="brand-name">Meu Editor</span></span>
+    </div>
+    <div class="top-acts">
+      <button id="btn-ia" class="ia-btn" aria-label="Editar com IA"></button>
+      <button id="btn-galeria" class="icon" aria-label="Projetos"></button>
+      <button id="btn-config" class="icon" aria-label="Configurações"></button>
+      <button id="btn-new" class="icon" aria-label="Salvar e voltar ao início" title="Salvar e voltar ao início"></button>
+      <button id="btn-export" class="primary">Exportar</button>
+    </div>
+  </header>
+
+  <section id="stage">
+    <canvas id="preview" width="540" height="960"></canvas>
+    <div id="empty">
+      <div class="empty-card">
+        <span class="empty-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="m22 8-6 4 6 4z"/></svg></span>
+        <h2>Comece um projeto</h2>
+        <p>Escolha vídeos ou fotos (JPG, PNG) da galeria. Tudo fica no seu aparelho.</p>
+        <button id="btn-add-first" class="big">Adicionar vídeo ou foto</button>
+      </div>
+    </div>
+  </section>
+
+  <div id="transport">
+    <span id="time">00:00.0 / 00:00.0</span>
+    <button id="btn-play" class="play" aria-label="Reproduzir"></button>
+    <div class="tright"><button id="btn-undo" class="icon" aria-label="Desfazer" title="Desfazer (Ctrl+Z)"></button><button id="btn-redo" class="icon" aria-label="Refazer" title="Refazer (Ctrl+Shift+Z)"></button><button id="btn-kf" class="icon" aria-label="Keyframes do item selecionado" title="Keyframes"></button><button id="btn-fs" class="icon" aria-label="Assistir em tela cheia" title="Tela cheia"></button></div>
+  </div>
+
+  <section id="timeline">
+    <div id="tl-scroll">
+      <div id="tl-inner">
+        <div id="ruler"></div>
+        <div id="track-layer" class="track layer"></div>
+        <div id="track-video" class="track"></div>
+        <div id="track-orig" class="track audio"></div>
+        <div id="track-audio" class="track audio"></div>
+        <div id="track-caps" class="track small"></div>
+      </div>
+    </div>
+    <div id="playhead"></div>
+    <div id="home"></div>
+  </section>
+
+  <nav id="toolbar"></nav>
+</div>
+
+<div id="sheet" aria-hidden="true">
+  <div class="grab"></div>
+  <div class="sheet-head"><h3 id="sheet-title"></h3><button id="sheet-close" class="icon" aria-label="Fechar"></button></div>
+  <div id="sheet-body"></div>
+</div>
+
+<div id="fs" hidden>
+  <div id="fs-stage"></div>
+  <div class="fs-top"><span class="fs-title">Prévia</span><button id="fs-close" class="icon" aria-label="Sair da tela cheia"></button></div>
+  <div class="fs-bottom">
+    <div id="fs-bar" role="slider" aria-label="Posição do vídeo"><div class="fs-track"><div id="fs-fill"></div></div><div id="fs-knob"></div></div>
+    <div class="fs-ctrls">
+      <span id="fs-cur" class="fs-t">00:00.0</span>
+      <div class="fs-mid">
+        <button id="fs-back" class="icon" aria-label="Voltar 5 segundos"></button>
+        <button id="fs-play" class="play" aria-label="Reproduzir"></button>
+        <button id="fs-fwd" class="icon" aria-label="Avançar 5 segundos"></button>
+      </div>
+      <span id="fs-tot" class="fs-t r">00:00.0</span>
+    </div>
+  </div>
+</div>
+
+<div id="toast"></div>
+<div id="vpool"></div>
+
+<input type="file" id="file-video" accept="video/*,image/*" multiple hidden>
+<input type="file" id="file-layer" accept="image/*,video/*" multiple hidden>
+<input type="file" id="file-music" accept="video/*,audio/*" hidden>
+<input type="file" id="file-audio" accept="video/*,audio/*" hidden>
+<script type="module" src="app.js?v=74"></script>
+</body>
+</html>
