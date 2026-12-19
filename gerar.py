@@ -35,7 +35,7 @@ FONTES = dict(
 def ic(n): return f'<i data-i="{n}"></i>'
 
 # ---------- mockups (telas dos produtos) ----------
-def mock_social(titulo='Janeiro', pill='12 conteúdos'):
+def mock_social(titulo='Janeiro', pill='No prazo'):
     P = [('Carrossel', '3 erros que travam suas vendas', 'ok', '#3a2430'), ('Reels', 'Bastidores da semana', 'ag', U(FOTO['social2'], 300)),
          ('Post', 'Antes e depois', 'ok', '#26303a'), ('Carrossel', 'Mito ou verdade?', 'rv', '#41302a'),
          ('Reels', 'Um dia comigo', 'ag', U(FOTO['editor'], 300)), ('Post', 'O que dizem nossos clientes', 'ok', '#2c2a3d'),
@@ -245,35 +245,35 @@ artes = '<div class="posts" style="grid-template-columns:repeat(3,1fr);margin-bo
     [('Carrossel', '3 erros que travam suas vendas', 'linear-gradient(160deg,#ff6b9a,#7a2245)'), ('Post', 'O que dizem nossos clientes', '#2c2a3d'), ('Reels', 'Um dia comigo', f'url({U(FOTO["social2"], 300)})')]) + '</div>'
 
 pagina(dict(cls='social', arquivo='social-media.html', nome='Social Media IA', curto='Social Media',
-    titulo='Social Media IA · 12 conteúdos por mês para o Instagram da sua marca',
-    desc='Planejamento, roteiros, legendas e artes na identidade da sua marca. Todo mês, 12 conteúdos prontos para você aprovar e postar.',
+    titulo='Social Media IA · o Instagram da sua marca planejado e pronto para postar',
+    desc='Planejamento, roteiros, legendas e artes na identidade da sua marca. Você escolhe o que quer no mês, aprova e posta.',
     eb='Social media para quem não tem tempo', h1=('Seu Instagram em dia.', 'Sem travar no que postar.'),
-    lead='Todo mês você recebe 12 conteúdos prontos para a sua marca: planejamento, roteiro, legenda e arte na sua identidade visual. Você só aprova.',
+    lead='Você escolhe quantos posts, carrosséis e Reels quer no mês. O Social Media entrega planejamento, roteiro, legenda e arte na sua identidade visual. Você só aprova.',
     alt='Mulher gravando um conteúdo com microfone em um estúdio de luz rosa e roxa', over_r=mock_social(), over_l=None,
-    strip=[('12', 'conteúdos prontos por mês'), ('3', 'formatos: post, carrossel e roteiro de Reels'), ('1', 'briefing para conhecer a sua marca'), ('12x', 'de R$ 154,82 no cartão')],
+    strip=[('Você', 'escolhe quantos conteúdos quer'), ('3', 'formatos: post, carrossel e roteiro de Reels'), ('1', 'briefing para conhecer a sua marca'), ('12x', 'de R$ 154,82 no cartão')],
     dor_h=('Postar não é o problema.', 'Saber o que postar é.'), dor_lead='Instagram parado passa a impressão de empresa parada. E conteúdo feito na correria não traz cliente.',
     dores=[('Falta de tempo', 'Você cuida do negócio. Sobra pouco tempo para pensar em tema, escrever e fazer arte.'),
            ('Conteúdo sem estratégia', 'Post bonito que não fala com quem compra não vira mensagem no direct.'),
            ('Perfil sem padrão', 'Cada post de um jeito. Quem chega no perfil não entende o que você vende.')],
     rec_h=('Tudo pronto para postar.', 'Todo mês.'), rec_lead='Um mês inteiro de conteúdo planejado para o seu público e as suas ofertas, feito na identidade da sua marca.',
-    bento=[(True, mock_social('Janeiro', '12 conteúdos'), 'Planejamento do mês', 'Calendário com os 12 conteúdos, temas e datas, pensado para o seu público e para o que você quer vender.'),
+    bento=[(True, mock_social('Janeiro'), 'Planejamento do mês', 'Calendário com os conteúdos, temas e datas, pensado para o seu público e para o que você quer vender.'),
            (True, legenda_ui, 'Legendas que vendem', 'Texto pronto para copiar e colar, com chamada para ação em cada post.'),
-           (False, artes, 'Artes na sua identidade', 'Suas cores, suas fontes, seu estilo. Nada com cara de modelo pronto.'),
+           (False, artes, 'Artes na sua identidade', 'Você escolhe cores, letra, logo e foto, e baixa as imagens prontas para postar.'),
            (False, roteiro_ui, 'Roteiros de Reels', 'O que falar e em que ordem, para você só apertar o botão de gravar.'),
            (False, aprov_ui, 'Você aprova antes', 'Nada vai para o ar sem o seu ok. Pediu ajuste, a gente ajusta.')],
     alt2='Mãos segurando um celular com uma grade de fotos', como_h=('Do briefing ao post aprovado.', 'Sem complicação.'),
     como_lead='Você conta como é a sua marca uma vez. A partir daí, o conteúdo chega pronto todo mês.',
-    passos=[('Briefing', 'Uma conversa para entender a sua marca, o seu público, os seus produtos e a sua identidade visual.'),
-            ('Planejamento', 'Montamos o calendário do mês com os 12 conteúdos e os objetivos de cada um.'),
+    passos=[('Briefing', 'Você responde uma vez sobre a sua marca, o seu público, os seus produtos e a sua identidade visual.'),
+            ('Planejamento', 'Você diz quantos conteúdos quer de cada formato e recebe o calendário do mês com o objetivo de cada um.'),
             ('Produção', 'Roteiros, legendas e artes prontos, na identidade da sua marca.'),
             ('Aprovação', 'Você revisa, pede ajustes e aprova. Depois é só publicar.')],
-    inclui=[('12 conteúdos por mês', 'posts, carrosséis e roteiros de Reels'), ('Planejamento mensal', 'calendário com temas e datas'),
+    inclui=[('Posts, carrosséis e roteiros de Reels', 'você escolhe quantos de cada'), ('Planejamento mensal', 'calendário com temas e datas'),
             ('Legendas prontas', 'com chamada para ação'), ('Artes na sua identidade visual', ''), ('Ajustes antes de aprovar', ''), ('Acesso por 12 meses', '')],
-    faq=[('Quantos conteúdos eu recebo?', '12 por mês, entre posts, carrosséis e roteiros de Reels. O mix é definido no planejamento, de acordo com o seu objetivo.'),
-         ('Vocês publicam por mim?', 'Você recebe tudo pronto para publicar. Se quiser que a gente agende as publicações, isso é combinado no briefing.'),
+    faq=[('Quantos conteúdos eu recebo?', 'Você escolhe quantos posts, carrosséis e Reels quer. Cada conteúdo criado ou refeito usa créditos de IA. O plano já vem com créditos todo mês e, se precisar de mais, dá para comprar um pacote.'),
+         ('Vocês publicam por mim?', 'Você recebe tudo pronto para publicar. É só baixar a arte, copiar a legenda e postar.'),
          ('Preciso aparecer nos vídeos?', 'Os roteiros de Reels são para você ou alguém da sua equipe gravar. Posts e carrosséis não dependem de gravação.'),
          ('E se eu não gostar de um conteúdo?', 'Você pede o ajuste antes de aprovar. Nada vai para o ar sem o seu ok.'),
-         ('Como eu começo?', 'Depois da compra, nossa equipe chama você no WhatsApp para marcar o briefing e começar o primeiro mês.'), GAR]))
+         ('Como eu começo?', 'Depois da compra, você recebe um e-mail para criar a sua senha, preenche o briefing no sistema e já pede os primeiros conteúdos.'), GAR]))
 
 # ================= FAROL =================
 moodboard = '<div class="ui"><div class="ui-h"><div><b>Moodboard</b><small>8 referências escaladas</small></div><span class="pill">Ver todas</span></div><div class="ui-b"><div class="posts">' + ''.join(
@@ -321,7 +321,7 @@ pagina(dict(cls='farol', arquivo='farol.html', nome='Farol', curto='Farol',
          ('De onde vêm os anúncios?', 'Da Biblioteca de Anúncios da Meta, que mostra os anúncios ativos no Facebook e no Instagram. Ela é pública.'),
          ('Vocês sobem os anúncios para mim?', 'Não. O Farol entrega a estratégia e os roteiros. Você grava e sobe na sua conta de anúncios.'),
          ('Preciso ter verba para anunciar?', 'Para receber o estudo, não. Para anunciar, sim: o Farol existe para você gastar essa verba com mais segurança.'),
-         ('Como eu começo?', 'Depois da compra, nossa equipe chama você no WhatsApp para entender o seu nicho e o seu produto.'), GAR]))
+         ('Como eu começo?', 'Depois da compra, você recebe um e-mail para criar a sua senha e preenche o briefing no sistema. O estudo é feito com base nele.'), GAR]))
 
 # ================= RADAR =================
 trend_ui = ui_box('Trend da semana', 'Formato que mais cresceu', 'Em alta',
@@ -365,7 +365,7 @@ pagina(dict(cls='radar', arquivo='radar.html', nome='Radar', curto='Radar',
          ('Posso usar esses áudios?', 'São áudios disponíveis na biblioteca do Instagram e do TikTok, que você usa direto no aplicativo ao gravar.'),
          ('Funciona para qualquer nicho?', 'Sim. O filtro é feito para o seu nicho: o radar de uma clínica é diferente do radar de uma loja de roupas.'),
          ('Preciso gravar os vídeos?', 'Sim. O Radar entrega o áudio, a trend e a ideia pronta. A gravação é sua.'),
-         ('Como eu começo?', 'Depois da compra, nossa equipe chama você no WhatsApp para entender o seu nicho.'), GAR]))
+         ('Como eu começo?', 'Depois da compra, você recebe um e-mail para criar a sua senha e preenche o briefing no sistema. O radar é filtrado com base nele.'), GAR]))
 
 # ================= REVELAR =================
 ajustes_ui = ui_box('Básico', 'Ajustes de luz e cor', 'Editando',
@@ -417,12 +417,12 @@ TOTAL_MES = sum(MERCADO.values())
 INFO = dict(
     social=dict(foto=FOTO['social'], h2=('Seu Instagram planejado,', 'produzido e pronto para postar.'),
         lead='A social media do time cuida do conteúdo do mês inteiro: escolhe os temas, escreve roteiros e legendas e faz as artes na identidade da sua marca. Você só aprova.',
-        ent=[('12 conteúdos por mês', ''), ('Planejamento mensal', ''), ('Legendas com chamada para ação', ''), ('Artes na sua identidade', ''), ('Roteiros de Reels', ''), ('Ajustes antes de aprovar', '')],
-        mercado='Uma social media cobra a partir de <b>R$ 1.500 por mês</b> para 12 conteúdos.', mock=mock_social(), alt='Mulher gravando um conteúdo com microfone em um estúdio de luz rosa e roxa'),
+        ent=[('Você escolhe quantos conteúdos quer', ''), ('Planejamento mensal', ''), ('Legendas com chamada para ação', ''), ('Artes na sua identidade', ''), ('Roteiros de Reels', ''), ('Ajustes antes de aprovar', '')],
+        mercado='Uma social media cobra a partir de <b>R$ 1.500 por mês</b>.', mock=mock_social(), alt='Mulher gravando um conteúdo com microfone em um estúdio de luz rosa e roxa'),
     editor=dict(foto=FOTO['editor'], h2=('Vídeo bruto entra.', 'Reels editado sai.'),
         lead='O Meu Editor corta silêncios e repetições, coloca legenda, zoom e motion design e deixa o seu vídeo pronto para postar em minutos, direto no navegador.',
-        ent=[('40 edições com IA por mês', ''), ('Corte automático de silêncios', ''), ('Legendas automáticas', ''), ('Zooms nos pontos altos', ''), ('59 motions na cor da sua marca', ''), ('Pronto para Reels e TikTok', '')],
-        mercado='Um editor de vídeo cobra a partir de <b>R$ 50 por vídeo</b>. Em 40 vídeos, R$ 2.000 por mês.', mock=mock_editor(), alt='Pessoa editando vídeo no escuro diante do monitor'),
+        ent=[('Edição com IA em poucos toques', ''), ('Corte automático de silêncios', ''), ('Legendas automáticas', ''), ('Zooms nos pontos altos', ''), ('59 motions na cor da sua marca', ''), ('Pronto para Reels e TikTok', '')],
+        mercado='Um editor de vídeo cobra a partir de <b>R$ 50 por vídeo</b>.', mock=mock_editor(), alt='Pessoa editando vídeo no escuro diante do monitor'),
     farol=dict(foto=FOTO['farol'], h2=('Anúncios baseados', 'no que já vende.'),
         lead='O Farol estuda os anúncios que estão há mais tempo no ar no seu nicho, mostra por que eles funcionam e entrega roteiros prontos para a sua marca gravar.',
         ent=[('1 estudo de anúncios por mês', ''), ('8+ referências escaladas', ''), ('Padrões que vendem', ''), ('Roteiros adaptados', ''), ('5 ganchos para testar', ''), ('Plano de teste', '')],
@@ -454,7 +454,7 @@ def index():
   <p class="lead">Cinco especialistas com IA cuidando do seu Instagram, dos seus vídeos, dos seus anúncios, das tendências e das suas fotos. O ano inteiro, pelo que um profissional cobra em menos de dois meses.</p>
   <div class="ctas"><a class="b lg" href="#oferta">Quero o meu time {ic("seta")}</a><a class="b gh lg" href="#time">Conhecer o time</a></div>
   <div class="quadro">{quadro}</div>
-  <div class="strip"><div><b>5</b><small>especialistas trabalhando juntos</small></div><div><b>12</b><small>conteúdos prontos por mês</small></div><div><b>40</b><small>edições de vídeo com IA por mês</small></div><div><b>12x</b><small>de R$ 258,25 no cartão</small></div></div>
+  <div class="strip"><div><b>5</b><small>especialistas trabalhando juntos</small></div><div><b>1</b><small>briefing para o time inteiro</small></div><div><b>12 meses</b><small>de acesso a tudo</small></div><div><b>12x</b><small>de R$ 258,25 no cartão</small></div></div>
 </div></section>
 
 <section id="time" style="padding-bottom:40px"><div class="wrap">
@@ -480,7 +480,7 @@ def index():
     linhas_t = ''
     for x in MEMBROS:
         i = x['id']
-        func = dict(social=('Social media', '12 conteúdos por mês'), editor=('Editor de vídeo', 'até 40 vídeos por mês'), farol=('Estrategista de anúncios', '1 estudo por mês'),
+        func = dict(social=('Social media', 'planejamento, texto e arte'), editor=('Editor de vídeo', 'corte, legenda e motion'), farol=('Estrategista de anúncios', '1 estudo por mês'),
                     radar=('Pesquisa de tendências', 'toda semana'), revelar=('Editor de fotos', 'programa profissional'))[i]
         linhas_t += f'<tr><td class="f"><b>{func[0]}</b><small>{func[1]}</small></td><td class="pr">R$ {brl(MERCADO[i])}<small> /mês</small></td><td class="nos"><div class="ok" style="--m:var({x["m"]})"><i>{P_CHECK}</i><div>{x["nome"]}<small>incluído</small></div></div></td></tr>'
     extras = [('Contrato, encargos e reajuste', 'Por sua conta', 'Valor fixo por 12 meses'),
@@ -497,14 +497,14 @@ def index():
       <td><div class="tot"><small>Por mês</small><b><s>R$ {brl(TOTAL_MES)}</s></b><em>R$ {brl(TOTAL_MES*12)} por ano</em></div></td>
       <td class="nos"><div class="tot"><small>Por mês</small><b>R$ {PARC["time"]}</b><em>em 12x no cartão, ou R$ {brl(TIME)} à vista por ano</em></div></td></tr></tfoot>
   </table></div>
-  <p style="color:var(--dim);font-size:13px;margin:16px 4px 0">Valores de referência para profissionais autônomos no Brasil. Podem variar por região e experiência.</p>
+  <p style="color:var(--dim);font-size:13px;margin:16px 4px 0">Valores de referência para profissionais autônomos no Brasil: social media com 12 posts no mês e editor com 40 vídeos no mês. Podem variar por região e experiência.</p>
 </div></section>
 '''
-    RES = dict(social='12 conteúdos por mês, com roteiro, legenda e arte', editor='25 edições de vídeo com IA por mês', farol='Um estudo de anúncios do seu nicho por mês',
+    RES = dict(social='Planejamento, roteiro, legenda e arte', editor='Vídeo bruto vira Reels editado, com IA', farol='Um estudo de anúncios do seu nicho por mês',
                radar='Áudios e trends em alta, toda semana', revelar='Editor de fotos completo no navegador')
     opcoes = ''.join(f'<label class="op" style="--m:var({x["m"]})"><input type="checkbox" value="{x["id"]}" data-nome="{x["nome"]}" data-preco="{x["preco"]}" data-parc="{PARC[x["id"]]}"><span class="cx">{P_CHECK}</span>{LOGO[x["id"]]}<span class="op-t"><b>{x["nome"]}</b><small>{RES[x["id"]]}</small></span><span class="op-p"><b>R$ {brl(x["preco"])}<em>/ano</em></b><small>12x de R$ {PARC[x["id"]]}</small></span></label>' for x in MEMBROS)
     inc = ''.join(f'<li style="--m:var({x["m"]})">{LOGO[x["id"]]}<div><b>{x["nome"]}</b><small>{x["papel"]}</small></div><s>R$ {brl(x["preco"])}/ano</s></li>' for x in MEMBROS)
-    inc += f'<li style="--m:var(--fg)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg><div><b>Briefing com a nossa equipe</b><small>pelo WhatsApp, logo após a compra</small></div><s></s></li>'
+    inc += f'<li style="--m:var(--fg)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg><div><b>Um briefing só</b><small>dentro do sistema, e o time inteiro usa</small></div><s></s></li>'
     h += f'''<section id="oferta" style="padding-top:0"><div class="wrap">
   <div class="c" style="margin-bottom:56px"><span class="eb">O seu time</span><h2 class="t2 rv">Tudo isso por<span>12x de R$ 258,25.</span></h2></div>
   <div class="oferta">
@@ -514,7 +514,7 @@ def index():
       <div class="obs" style="margin-top:22px">Os cinco separados: <s>R$ {brl(SOMA)}/ano</s></div>
       <div class="preco" style="margin-top:8px"><sup>R$</sup>{brl(TIME)}<small> /ano</small></div>
       <div class="obs">à vista, ou 12x de R$ {PARC["time"]} no cartão</div>
-      {chk([("Os 5 especialistas", ""), ("40 edições com IA por mês", "no Meu Editor"), ("12 conteúdos por mês", "do Social Media"), ("Acesso por 12 meses", "")])}
+      {chk([("Os 5 especialistas", ""), ("Créditos de IA todo mês", "para vídeos e conteúdos"), ("Um sistema só", "com briefing, conteúdos, Farol e Radar"), ("Acesso por 12 meses", "")])}
       <a class="b lg full" data-plano="time" href="#">Quero o meu time {ic("seta")}</a>
       <a class="alt" href="#avulso">Não preciso do time inteiro. Quero escolher</a>
       <div class="seguro"><span>{ic("escudo")}7 dias de garantia</span><span>{ic("cadeado")}Pagamento seguro pela Kiwify</span></div>
@@ -533,8 +533,9 @@ def index():
 
 <section style="padding-top:0"><div class="wrap">
   <div class="c" style="margin-bottom:24px"><span class="eb">Dúvidas</span><h2 class="t2 rv">Perguntas<span>frequentes</span></h2></div>
-  {faq([("Como eu recebo cada especialista?", "Meu Editor e Revelar são aplicativos que você usa no navegador, no computador ou no celular. Social Media, Farol e Radar são entregues pela nossa equipe: os conteúdos todo mês, o estudo de anúncios todo mês e o radar toda semana."),
-        ("Como eu começo?", "Depois da compra, você recebe o acesso aos aplicativos e nossa equipe chama você no WhatsApp para fazer o briefing da sua marca."),
+  {faq([("Como eu recebo cada especialista?", "Tudo fica no navegador, no computador ou no celular, com o mesmo login. No seu painel você faz o briefing, cria os conteúdos e recebe o estudo do Farol e o radar da semana. Meu Editor e Revelar abrem de lá."),
+        ("Como eu começo?", "Depois da compra, você recebe um e-mail para criar a sua senha. No primeiro acesso, você preenche o briefing da sua marca e o time já começa a trabalhar com ele."),
+        ("Tem limite de uso?", "A criação de conteúdos e a edição com IA usam créditos. O plano já vem com créditos todo mês e, se você quiser produzir mais, dá para comprar um pacote extra. O saldo aparece sempre no seu painel."),
         ("Posso comprar só um especialista?", f"Pode. Na parte <a href=\"#avulso\" style=\"text-decoration:underline\">Compra separada</a>, você marca o que quer e paga cada um no seu próprio checkout. Os cinco separados custam R$ {brl(SOMA)} por ano; o time completo sai R$ {brl(SOMA - TIME)} mais barato."),
         ("Preciso entender de marketing?", "Não. O time faz a parte técnica. Você aprova os conteúdos, grava os vídeos com os roteiros prontos e decide o que publicar."),
         ("Como funciona o pagamento?", "O plano é anual, em até 12x no cartão pela Kiwify. Ele renova automaticamente depois de 12 meses e você pode cancelar quando quiser antes da renovação."),
