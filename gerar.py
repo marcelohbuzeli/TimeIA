@@ -4,7 +4,7 @@ OUT = os.path.expanduser('~/TimeIA')
 V = '5'
 
 # Endereço do site (troque aqui quando o domínio próprio estiver ligado).
-BASE = 'https://marcelohbuzeli.github.io/TimeIA/'
+BASE = 'https://marcelohbuzeli.com.br/'
 PAGINA = dict(time='timeia', social='social-media', farol='farol', radar='radar', revelar='revelar')
 GRANDES = ('farol', 'social', 'radar', 'revelar', 'editor')
 
