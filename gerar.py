@@ -124,6 +124,9 @@ def head(cls, titulo, desc, img):
 <meta property="og:image" content="{BASE}img/{img}-og.jpg">
 <meta property="og:url" content="{BASE}{PAGINA[cls]}">
 <link rel="canonical" href="{BASE}{PAGINA[cls]}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="pt_BR">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 {icones(cls)}
@@ -436,7 +439,7 @@ INFO = dict(
 
 def index():
     h = head('time', 'Time de Marketing IA · uma agência de marketing inteira trabalhando para a sua marca',
-             'Social media, editor de vídeo, estrategista de anúncios, analista de tendências e editor de fotos com IA. R$ 2.497 por ano, em até 12x.', FOTO['social'])
+             'Social media, editor de vídeo, estrategista de anúncios, analista de tendências e editor de fotos com IA. R$ 2.497 por ano, em até 12x.', 'time')
     h += nav('time', 'Time de Marketing IA', 'Quero o meu time', '#oferta')
     quadro = ''
     for x in MEMBROS:
@@ -531,7 +534,7 @@ def index():
     # endereço digitado errado: mostra um caminho de volta em vez do erro do GitHub
     open(os.path.join(OUT, '404.html'), 'w').write(f'''<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Página não encontrada · Time de Marketing IA</title>{icones("time")}<link rel="stylesheet" href="/estilo.css?v={V}"></head><body class="time"><main style="min-height:100vh;display:grid;place-content:center;justify-items:center;gap:20px;text-align:center;padding:24px"><h1 style="font-size:32px;line-height:1.15">Página não encontrada</h1><p style="color:var(--mut)">Confira o endereço ou volte para o início.</p><a class="b" href="/timeia">Conhecer o Time de Marketing IA</a></main></body></html>''')
     # a raiz leva para a página do time
-    open(os.path.join(OUT, 'index.html'), 'w').write(f'<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Time de Marketing IA</title>{icones("time")}<link rel="canonical" href="{BASE}timeia"><meta http-equiv="refresh" content="0; url=timeia"><script>location.replace("timeia"+location.search+location.hash)</script></head><body><a href="timeia">Time de Marketing IA</a></body></html>')
+    open(os.path.join(OUT, 'index.html'), 'w').write(f'<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Time de Marketing IA</title><meta property="og:title" content="Time de Marketing IA · uma agência de marketing inteira trabalhando para a sua marca"><meta property="og:description" content="Social media, editor de vídeo, estrategista de anúncios, analista de tendências e editor de fotos com IA."><meta property="og:image" content="{BASE}img/time-og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:url" content="{BASE}timeia"><meta property="og:type" content="website">{icones("time")}<link rel="canonical" href="{BASE}timeia"><meta http-equiv="refresh" content="0; url=timeia"><script>location.replace("timeia"+location.search+location.hash)</script></head><body><a href="timeia">Time de Marketing IA</a></body></html>')
 
 P_CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4.2L19 7"/></svg>'
 P_X = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>'
